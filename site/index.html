@@ -439,21 +439,23 @@ footer .brand img{width:34px;background:#fff;border-radius:8px;padding:3px}
 @media (max-width:900px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
 @media (max-width:480px){.foot{grid-template-columns:1fr}}
 
-/* barra fixa no celular */
-.mbar{display:none}
-@media (max-width:760px){
- .mbar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1.15fr;gap:10px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-top:1px solid var(--linha);box-shadow:0 -6px 20px rgba(12,31,63,.08);transition:transform .25s var(--ease)}
- .mbar .btn{min-height:50px;padding:0 10px;font-size:var(--fs-sm)}
- .mbar.away{transform:translateY(110%)}
- body{padding-bottom:calc(76px + env(safe-area-inset-bottom))}
- .wa-float{display:none!important}
-}
-
-/* WhatsApp flutuante (computador) */
-.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;height:58px;padding:0 20px 0 16px;border-radius:99px;background:var(--verde);color:#fff;text-decoration:none;font-weight:650;font-size:15px;box-shadow:0 10px 28px rgba(21,128,61,.42);transition:opacity .25s,transform .25s var(--ease),background .2s}
+/* WhatsApp flutuante: pílula no computador, botão redondo no celular.
+   Entra com fade + leve subida (200ms, ease-out forte, sem bounce); sai pelo mesmo caminho, um pouco mais rápido.
+   Transição (não keyframes) para poder reverter no meio quando a pessoa rola para cima e para baixo. */
+.wa-float{position:fixed;right:22px;bottom:22px;z-index:60;display:flex;align-items:center;gap:10px;height:58px;padding:0 20px 0 16px;border-radius:99px;background:var(--verde);color:#fff;text-decoration:none;font-weight:650;font-size:15px;box-shadow:0 10px 28px rgba(21,128,61,.42);
+ opacity:1;transform:none;visibility:visible;
+ transition:opacity .2s cubic-bezier(.23,1,.32,1),transform .2s cubic-bezier(.23,1,.32,1),background-color .2s ease,visibility 0s linear 0s}
 .wa-float .ic-wa{width:26px;height:26px}
-.wa-float:hover{background:var(--verde-esc);transform:translateY(-2px)}
-.wa-float.away{opacity:0;pointer-events:none;transform:scale(.7) translateY(10px)}
+.wa-float.away{opacity:0;transform:translateY(8px);visibility:hidden;pointer-events:none;
+ transition:opacity .16s cubic-bezier(.23,1,.32,1),transform .16s cubic-bezier(.23,1,.32,1),background-color .2s ease,visibility 0s linear .16s}
+@media (hover:hover) and (pointer:fine){.wa-float:hover{background:var(--verde-esc)}}
+.wa-float:active{transform:scale(.97);transition-duration:.12s}
+@media (max-width:760px){
+ .wa-float{right:calc(16px + env(safe-area-inset-right));bottom:calc(16px + env(safe-area-inset-bottom));width:56px;height:56px;padding:0;gap:0;justify-content:center;border-radius:50%;box-shadow:0 8px 22px rgba(21,128,61,.4)}
+ .wa-float>span{display:none}
+ .wa-float .ic-wa{width:28px;height:28px}
+ .nav-end .btn-wa{display:none}
+}
 
 /* aviso (toast) */
 .toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));z-index:80;transform:translate(-50%,20px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;padding:12px 18px;border-radius:12px;background:var(--tinta);color:#fff;font-size:15px;font-weight:600;box-shadow:var(--sh-2);transition:opacity .25s,transform .25s var(--ease)}
@@ -529,7 +531,7 @@ header.top.hide{transform:translateY(-100%)}
 
 /* toque: resposta imediata ao pressionar */
 .btn{transition:background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .16s var(--ease-out)}
-.btn:active,.tag li button:active,.tg-opt:active,.tg-chip:active,.tg-btn:active,.filters button:active,.copy:active,.to-top:active,.wa-float:active{transform:scale(.97)}
+.btn:active,.tag li button:active,.tg-opt:active,.tg-chip:active,.tg-btn:active,.filters button:active,.copy:active,.to-top:active{transform:scale(.97)}
 .tag li button,.tg-opt,.tg-chip,.tg-btn,.filters button,.copy{transition-property:color,background-color,border-color,box-shadow,padding,transform;transition-duration:.16s;transition-timing-function:var(--ease-out)}
 
 /* entrada ao rolar */
@@ -612,7 +614,6 @@ header.top.hide{transform:translateY(-100%)}
 .wordmark.in i{transform:none;opacity:1}
 
 /* WhatsApp flutuante: balão */
-.wa-float{transition:opacity .25s ease,transform .3s var(--ease-out),background-color .2s ease}
 .wa-tip{position:absolute;right:0;bottom:calc(100% + 12px);width:max-content;max-width:240px;padding:10px 14px;border-radius:12px 12px 4px 12px;background:#fff;color:var(--tinta);font-size:14px;font-weight:600;line-height:1.35;box-shadow:var(--sh-2);opacity:0;transform:translateY(6px) scale(.97);transform-origin:100% 100%;transition:opacity .25s var(--ease-out),transform .25s var(--ease-out);pointer-events:none}
 .wa-float.tip .wa-tip{opacity:1;transform:none}
 .wa-float.away .wa-tip{opacity:0}
@@ -663,8 +664,6 @@ header.top.hide{transform:translateY(-100%)}
 .tg-input[aria-invalid="true"]{animation:shake .35s ease}
 @keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 
-@media (max-width:760px){.mbar{animation:mbarIn .6s var(--ease-out) 1s both}}
-@keyframes mbarIn{from{translate:0 110%}}
 
 /* toque: sem efeitos de passar o mouse presos */
 @media (hover:none){.tile:hover{transform:none;box-shadow:none}.tile:hover img,.feature:hover img{transform:none}}
@@ -682,6 +681,8 @@ header.top.hide{transform:translateY(-100%)}
  .tag-hand{display:none}
  .tg-ok .ic svg path{stroke-dashoffset:0}
  header.top.hide{transform:none}
+ .wa-float{transition:opacity .2s ease,visibility 0s linear 0s!important}
+ .wa-float.away{transform:none;transition:opacity .2s ease,visibility 0s linear .2s!important}
  .marq{flex-wrap:wrap}.marq-track:nth-child(2){display:none}
 }
 </style>
@@ -992,13 +993,9 @@ header.top.hide{transform:translateY(-100%)}
 <div class="wrap foot-bottom"><span>&copy; <span id="ano">2026</span> Sanaythle Informática</span><span>Ananindeua - PA</span></div>
 </footer>
 
-<a class="wa-float" href="https://wa.me/5591988889480?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" target="_blank" rel="noopener" aria-label="Falar com um técnico no WhatsApp"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg><span>Fale com um técnico</span><span class="wa-tip" aria-hidden="true">Peça seu orçamento por aqui. Você aprova o valor antes do conserto.</span></a>
+<a class="wa-float away" href="https://wa.me/5591988889480?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg><span>Fale com um técnico</span><span class="wa-tip" aria-hidden="true">Peça seu orçamento por aqui. Você aprova o valor antes do conserto.</span></a>
 <button class="to-top away" type="button" aria-label="Voltar ao topo"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
 
-<nav class="mbar" aria-label="Ações rápidas">
-<a class="btn btn-ghost" href="#diagnostico"><svg class="ic" aria-hidden="true"><use href="#i-clip"/></svg>Pré-diagnóstico</a>
-<a class="btn btn-wa" href="https://wa.me/5591988889480?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>WhatsApp</a>
-</nav>
 
 <div class="toast" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
 
@@ -1568,9 +1565,12 @@ if('IntersectionObserver' in window){
  var spy=new IntersectionObserver(function(es){es.forEach(function(e){var l=links[e.target.id];if(!l)return;if(e.isIntersecting){menu.querySelectorAll('a').forEach(function(x){x.removeAttribute('aria-current');});l.setAttribute('aria-current','true');}});},{rootMargin:'-45% 0px -50% 0px'});
  Object.keys(links).forEach(function(id){var el=document.getElementById(id);if(el)spy.observe(el);});
  /* botões fixos somem no topo e durante o pré-diagnóstico */
- var bar=document.querySelector('.mbar'),fl=document.querySelector('.wa-float'),dg=document.getElementById('diagnostico'),hero=document.getElementById('inicio');
- var inDiag=false,inHero=true;
- var upd=function(){if(bar)bar.classList.toggle('away',inDiag);if(fl)fl.classList.toggle('away',inDiag||inHero);};
+ var fl=document.querySelector('.wa-float'),dg=document.getElementById('diagnostico'),hero=document.getElementById('inicio'),ct=document.getElementById('contato');
+ var inDiag=false,inHero=true,inContact=false,mob=window.matchMedia('(max-width:760px)');
+ /* celular: aparece depois do topo e some com o Contato na tela; computador: também some durante o pré-diagnóstico */
+ var upd=function(){if(fl)fl.classList.toggle('away',inHero||inContact||(!mob.matches&&inDiag));};
+ if(ct)new IntersectionObserver(function(e){inContact=e[0].isIntersecting;upd();}).observe(ct);
+ if(mob.addEventListener)mob.addEventListener('change',upd);else if(mob.addListener)mob.addListener(upd);
  if(dg)new IntersectionObserver(function(e){inDiag=e[0].isIntersecting&&e[0].intersectionRatio>=.1;upd();},{threshold:[0,.1]}).observe(dg);
  if(hero)new IntersectionObserver(function(e){inHero=e[0].isIntersecting&&e[0].intersectionRatio>=.3;upd();},{threshold:[0,.3]}).observe(hero);
  /* entrada suave dos blocos */
