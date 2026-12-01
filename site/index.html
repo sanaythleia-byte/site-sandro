@@ -629,7 +629,7 @@ footer .brand img{width:34px;background:#fff;border-radius:8px;padding:3px}
 
 <header class="top">
 <div class="wrap nav">
-<a class="brand" href="#inicio" aria-label="Sanaythle Informática, início">
+<a class="brand" href="/" aria-label="Sanaythle Informática, início">
 <img src="logo-simbolo.png" alt="" width="42" height="38">
 <span><b>SANAYTHLE</b><small>Informática</small></span>
 </a>
@@ -888,7 +888,7 @@ footer .brand img{width:34px;background:#fff;border-radius:8px;padding:3px}
 <footer>
 <div class="wrap foot">
 <div>
-<a class="brand" href="#inicio"><img src="logo-simbolo.png" alt="" width="34" height="31" loading="lazy"><span><b>SANAYTHLE</b><small>Informática</small></span></a>
+<a class="brand" href="/"><img src="logo-simbolo.png" alt="" width="34" height="31" loading="lazy"><span><b>SANAYTHLE</b><small>Informática</small></span></a>
 <p>Assistência técnica de computadores, notebooks e impressoras no Icuí-Guajará, em Ananindeua.</p>
 </div>
 <div><h3>Serviços</h3><ul><li><a href="#computadores">Computadores e notebooks</a></li><li><a href="#impressoras">Impressoras</a></li><li><a href="#empresas">Para empresas</a></li><li><a href="#diagnostico">Pré-diagnóstico</a></li></ul></div>
@@ -1260,6 +1260,17 @@ function frame(){
 function onScroll(){if(!busy){busy=true;requestAnimationFrame(frame);}}
 window.addEventListener('scroll',onScroll,{passive:true});window.addEventListener('resize',onScroll);frame();
 if(tt)tt.addEventListener('click',function(){window.scrollTo({top:0,behavior:RM?'auto':'smooth'});var b=document.querySelector('.brand');if(b)b.focus({preventScroll:true});});
+
+/* logo: recarrega a página inteira, no início, com as animações de entrada */
+document.querySelectorAll('a.brand').forEach(function(a){a.addEventListener('click',function(e){
+ if(e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+ e.preventDefault();
+ try{history.scrollRestoration='manual';}catch(x){}
+ try{history.replaceState(null,'',location.pathname+location.search);}catch(x){}
+ window.scrollTo(0,0);
+ location.reload();
+});});
+if('scrollRestoration' in history&&history.scrollRestoration==='manual'){window.scrollTo(0,0);window.addEventListener('load',function(){setTimeout(function(){history.scrollRestoration='auto';},300);});}
 
 /* etiqueta inclina seguindo o mouse */
 var tag=document.querySelector('.tag'),tw=document.querySelector('.tag-wrap');
