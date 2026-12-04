@@ -27,7 +27,7 @@ O projeto já está configurado (`vercel.json`): a Vercel publica a pasta `site`
 
 No Netlify, os pedidos chegavam por e-mail pelo Netlify Forms, que não existe na Vercel. Na Vercel, quem envia o e-mail é a função `api/pre-diagnostico.js`, usando o serviço Resend (tem plano grátis):
 
-1. Crie uma conta em https://resend.com com o e-mail **sanaythleti@gmail.com** e gere uma **API Key**.
+1. Crie uma conta em https://resend.com com o e-mail **sanaythle@gmail.com** e gere uma **API Key**.
 2. Na Vercel, abra o projeto > **Settings > Environment Variables** e adicione `RESEND_API_KEY` com essa chave.
 3. Faça um novo deploy (**Deployments > ... > Redeploy**).
 
@@ -53,4 +53,4 @@ No painel do Netlify, abra o site **sanaythle-informatica**, vá em **Deploys** 
 - Contato com botões "Copiar" (WhatsApp e e-mail) e "Como chegar" (Google Maps).
 - Botão flutuante "Fale com um técnico" no computador e barra fixa no celular.
 - Animações suaves ao rolar, desligadas para quem prefere menos movimento.
-- SEO: perguntas frequentes marcadas para o Google, `robots.txt`, `sitemap.xml` e `site.webmanifest`.
+- SEO: perguntas frequentes marcadas para o Google, `robots.txt`, `sitemap.xml` e `img/brand/site.webmanifest`.

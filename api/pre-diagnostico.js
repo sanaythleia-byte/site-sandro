@@ -3,7 +3,7 @@
 //
 // Configure em Vercel > Project > Settings > Environment Variables:
 //   RESEND_API_KEY  chave da conta Resend (https://resend.com), obrigatória para enviar
-//   FORM_TO         e-mail que recebe os pedidos (padrão: sanaythleti@gmail.com)
+//   FORM_TO         e-mail que recebe os pedidos (padrão: sanaythle@gmail.com)
 //   FORM_FROM       remetente (padrão: "Site Sanaythle <onboarding@resend.dev>")
 // Sem a RESEND_API_KEY o cliente ainda é levado ao WhatsApp, mas o e-mail não é enviado.
 
@@ -56,7 +56,7 @@ ${ficha ? `<p style="margin-top:16px"><a href="${esc(ficha)}">Abrir a ficha de e
       headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         from: process.env.FORM_FROM || 'Site Sanaythle <onboarding@resend.dev>',
-        to: [process.env.FORM_TO || 'sanaythleti@gmail.com'],
+        to: [process.env.FORM_TO || 'sanaythle@gmail.com'],
         subject: `Pré-diagnóstico ${d.Protocolo} - ${d.Cliente || 'Cliente'} - ${d.Problema}`.slice(0, 200),
         html,
       }),
