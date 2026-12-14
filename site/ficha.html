@@ -74,7 +74,7 @@ if(!D){S.outerHTML='<div class="err"><h1 style="font-family:Montserrat,sans-seri
 var dt=D.d?new Date(D.d):null;
 var when=dt?dt.toLocaleDateString('pt-BR')+' às '+dt.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'}):'';
 var tel=(D.t||'').replace(/\D/g,'');if(tel&&tel.length<=11)tel='55'+tel;
-var h='<header><div class="brand"><img src="/img/brand/logo-horizontal-132.png" alt="SANAYTHLE – Soluções em Tecnologia"><div><small>(91) 98888-9480<br>Ananindeua - PA</small></div></div>';
+var h='<header><div class="brand"><img src="/img/brand/logo-horizontal-132.png" alt="SANAYTHLE – Soluções em Tecnologia"><div><small>(91) 92013-9116<br>Ananindeua - PA</small></div></div>';
 h+='<div class="proto"><div class="t">Ficha de pré-diagnóstico</div><div class="n">'+esc(D.p)+'</div><div class="d">Recebido em '+esc(when)+'</div></div></header>';
 h+='<h2>Cliente</h2><div class="grid"><div class="cell"><span>Nome</span><b>'+esc(D.n||'Não informado')+'</b></div><div class="cell"><span>WhatsApp</span><b>'+(tel?'<a href="https://wa.me/'+tel+'" style="color:inherit">'+esc(D.t)+'</a>':'')+'</b></div>';
 h+='<div class="cell"><span>Melhor horário</span><b>'+esc(D.h||'Qualquer horário')+'</b></div><div class="cell"><span>Tipo de uso</span><b>'+esc(D.u||'Não informado')+'</b></div></div>';
