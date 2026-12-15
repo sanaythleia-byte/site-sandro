@@ -56,19 +56,22 @@
  --c-navy:#0A1F5C;--c-navy-2:#122C78;--c-deep:#050D24;--c-deep-2:#0A1738;
  --c-blue:#1E6BFF;--c-blue-600:#1557E0;--c-blue-700:#0F45B8;--c-blue-50:#EEF4FF;--c-blue-100:#DAE6FF;--c-sky:#8DB6FF;
  /* neutros */
- --c-white:#FFFFFF;--c-bg:#F4F7FC;--c-bg-2:#EAF0F8;--c-ink:#0B1533;--c-text:#33405C;--c-muted:#5A6A80;--c-subtle:#8A97AB;
- --c-line:#E2E8F2;--c-line-2:#CBD5E4;
+ --c-white:#FFFFFF;--c-bg:#F4F7FC;--c-bg-2:#EAF0F8;--c-ink:#0B1533;--c-text:#2E3B57;--c-muted:#4E5D74;--c-subtle:#76849A;
+ --c-line:#E3E9F2;--c-line-2:#CAD4E3;
  /* WhatsApp e estados */
  --c-wa:#25D366;--c-wa-600:#1FBF5B;--c-wa-ink:#052E16;
  --c-ok:#15803D;--c-ok-bg:#DCFCE7;--c-err:#B42318;--c-err-bg:#FEF3F2;
  /* texto sobre fundo escuro */
- --c-on-dark:#FFFFFF;--c-on-dark-2:#C3CEE4;--c-on-dark-3:#8E9CB8;--c-dark-line:rgba(255,255,255,.1);
+ --c-on-dark:#FFFFFF;--c-on-dark-2:#D3DCEC;--c-on-dark-3:#A9B6CC;--c-dark-line:rgba(255,255,255,.11);--c-dark-card:rgba(255,255,255,.045);
 
- /* tipografia */
+ /* tipografia: uma família só (Archivo, variável). Títulos um pouco mais largos,
+    ecoando as letras estendidas da logomarca; textos na largura normal. */
  --font:Archivo,"Segoe UI",system-ui,-apple-system,sans-serif;
- --fs-2xs:12px;--fs-xs:13px;--fs-sm:15px;--fs-body:17px;--fs-lead:clamp(17px,.5vw + 15px,19px);
- --fs-h4:clamp(18px,.3vw + 17px,20px);--fs-h3:clamp(21px,.8vw + 17px,26px);
- --fs-h2:clamp(30px,1.6vw + 22px,46px);--fs-h1:clamp(36px,3.1vw + 20px,64px);
+ --stretch-display:108%;
+ --fs-2xs:12.5px;--fs-xs:13.5px;--fs-sm:15px;--fs-body:17px;--fs-lead:clamp(17px,.4vw + 15.5px,19px);
+ --fs-h4:clamp(18px,.3vw + 17px,20px);--fs-h3:clamp(21px,.7vw + 17.5px,26px);
+ --fs-h2:clamp(30px,1.5vw + 22px,44px);--fs-h1:clamp(34px,2.2vw + 19px,50px);
+ --lh-tight:1.08;--lh-snug:1.25;--lh-body:1.6;
 
  /* espaços */
  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:24px;--sp-6:32px;--sp-7:48px;--sp-8:64px;
@@ -82,7 +85,7 @@
  --sh-lg:0 4px 8px rgba(11,21,51,.04),0 32px 64px -24px rgba(11,21,51,.28);
  --ring:0 0 0 4px rgba(30,107,255,.16);
 
- --header:68px;
+ --header:76px;
  --ease:cubic-bezier(.23,1,.32,1);--ease-io:cubic-bezier(.77,0,.175,1);
  --grid-line:rgba(141,182,255,.07);
 }
@@ -91,8 +94,8 @@
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 16px);-webkit-text-size-adjust:100%}
 body{margin:0;font-family:var(--font);font-size:var(--fs-body);line-height:1.6;color:var(--c-text);background:var(--c-white);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden}
-h1,h2,h3,h4{margin:0;color:var(--c-ink);font-family:var(--font);font-weight:750;line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
-h3,h4{line-height:1.25;letter-spacing:-.01em}
+h1,h2,h3,h4{margin:0;color:var(--c-ink);font-family:var(--font);font-weight:750;font-stretch:var(--stretch-display);line-height:var(--lh-tight);letter-spacing:-.025em;text-wrap:balance}
+h3,h4{line-height:var(--lh-snug);letter-spacing:-.012em;font-stretch:104%}
 p{margin:0}
 p,dd,li{text-wrap:pretty}
 a{color:var(--c-blue-600);text-underline-offset:3px}
@@ -118,8 +121,10 @@ svg{flex-shrink:0}
 .btn-blue:hover,.btn-primary:hover{background:var(--c-blue-600);color:#fff}
 .btn-ghost{background:#fff;color:var(--c-ink);border-color:var(--c-line-2);box-shadow:var(--sh-xs)}
 .btn-ghost:hover{border-color:var(--c-blue);color:var(--c-blue-600)}
-.btn-line{background:rgba(255,255,255,.04);color:#fff;border-color:rgba(255,255,255,.22)}
-.btn-line:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.5);color:#fff}
+.btn-line{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.28);box-shadow:inset 0 1px 0 rgba(255,255,255,.08)}
+.btn-line:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.55);color:#fff}
+.btn:focus-visible{outline:2px solid var(--c-blue);outline-offset:3px}
+.btn-line:focus-visible,.hero :focus-visible,.biz :focus-visible,.cta-card :focus-visible,footer :focus-visible,.cta-tile :focus-visible{outline-color:#8DB6FF}
 .btn-sm{min-height:42px;padding:0 16px;font-size:var(--fs-sm)}
 @media (max-width:600px){.btn{white-space:normal;text-align:center;padding-top:10px;padding-bottom:10px}}
 
@@ -134,8 +139,9 @@ svg{flex-shrink:0}
 .sec-head.center p{margin-left:auto;margin-right:auto}
 
 /* ---------- selo de status ---------- */
-.pill{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 12px;border-radius:var(--r-full);background:var(--c-bg);border:1px solid var(--c-line);font-size:var(--fs-xs);font-weight:600;color:var(--c-ink);white-space:nowrap}
-.pill i{width:7px;height:7px;border-radius:50%;background:var(--c-subtle);flex-shrink:0}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:30px;padding:0 12px 0 10px;border-radius:var(--r-full);background:#fff;border:1px solid var(--c-line);font-size:var(--fs-xs);font-weight:600;color:var(--c-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill i{position:relative;width:8px;height:8px;border-radius:50%;background:#94A3B8;flex-shrink:0;box-shadow:0 0 0 3px rgba(148,163,184,.18)}
+.pill.on{color:#166534;background:#F0FDF4;border-color:#BBF7D0}
 .pill.on i{background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.2);animation:pulse 2.4s ease-in-out infinite}
 @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(34,197,94,0)}}
 
@@ -145,13 +151,14 @@ svg{flex-shrink:0}
 header.top{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:saturate(1.8) blur(14px);-webkit-backdrop-filter:saturate(1.8) blur(14px);border-bottom:1px solid transparent;transition:transform .4s var(--ease),box-shadow .2s ease,border-color .2s ease}
 header.top.scrolled{border-color:var(--c-line);box-shadow:0 8px 24px -16px rgba(11,21,51,.25)}
 header.top.hide{transform:translateY(-100%)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--header)}
-.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0;border-radius:var(--r-xs)}
-.brand .brand-logo{display:block;height:40px;width:auto}
+.nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px;height:var(--header)}
+.brand{display:flex;align-items:center;text-decoration:none;flex-shrink:0;border-radius:var(--r-xs);justify-self:start}
+.brand .brand-logo{display:block;height:48px;width:auto}
 .links{display:flex;align-items:center;gap:2px}
-.links a{position:relative;display:flex;align-items:center;min-height:40px;padding:0 14px;color:var(--c-text);text-decoration:none;font-weight:550;font-size:var(--fs-sm);border-radius:var(--r-full);transition:color .15s,background-color .15s}
+.links a{position:relative;display:flex;align-items:center;min-height:40px;padding:0 16px;color:#3A4864;text-decoration:none;font-weight:600;font-size:15px;letter-spacing:-.005em;border-radius:var(--r-full);transition:color .15s,background-color .15s}
 .links a:hover{color:var(--c-ink);background:var(--c-bg)}
-.links a[aria-current="true"]{color:var(--c-ink)}
+.links a[aria-current="true"]{color:var(--c-navy)}
+.nav-end{justify-self:end}
 .links .m-only{display:none}
 .nav-end{display:flex;align-items:center;gap:12px}
 .nav .btn{min-height:42px;padding:0 18px;font-size:var(--fs-sm)}
@@ -159,13 +166,15 @@ header.top.hide{transform:translateY(-100%)}
 .menu-btn svg .x{display:none}
 .menu-btn[aria-expanded="true"] svg .x{display:block}.menu-btn[aria-expanded="true"] svg .b{display:none}
 @media (min-width:981px){
- .links{position:relative;padding:4px;border-radius:var(--r-full);background:rgba(244,247,252,.7);border:1px solid var(--c-line)}
- .links .nav-ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:var(--r-full);background:#fff;box-shadow:var(--sh-sm);opacity:0;transition:transform .45s var(--ease-io),width .45s var(--ease-io),opacity .3s ease;pointer-events:none;z-index:0}
+ .links{position:relative;padding:4px;border-radius:var(--r-full);background:var(--c-bg);border:1px solid var(--c-line)}
+ .links a:hover{background:rgba(255,255,255,.7)}
+ .links .nav-ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:var(--r-full);background:#fff;box-shadow:0 1px 2px rgba(11,21,51,.08),0 0 0 1px rgba(10,31,92,.06);opacity:0;transition:transform .45s var(--ease-io),width .45s var(--ease-io),opacity .3s ease;pointer-events:none;z-index:0}
  .links a{z-index:1}
- .links.has-ind a:hover{background:transparent}
+ .links.has-ind a:hover{background:transparent;color:var(--c-ink)}
 }
-@media (max-width:1140px){.nav .pill{display:none}}
+@media (max-width:1180px){.nav .pill{display:none}}
 @media (max-width:980px){
+ .nav{display:flex;justify-content:space-between}
  .menu-btn{display:inline-flex}
  .links{position:absolute;left:0;right:0;top:var(--header);flex-direction:column;align-items:stretch;gap:0;background:#fff;border-bottom:1px solid var(--c-line);box-shadow:0 24px 40px -20px rgba(11,21,51,.25);padding:8px var(--gutter) 20px;display:none;max-height:calc(100dvh - var(--header));overflow:auto}
  .links.open{display:flex;animation:menuIn .22s var(--ease)}
@@ -178,7 +187,7 @@ header.top.hide{transform:translateY(-100%)}
  .links .nav-ind{display:none}
 }
 @keyframes menuIn{from{opacity:0;transform:translateY(-6px)}}
-@media (max-width:760px){.brand .brand-logo{height:34px}.nav-end .btn-wa{display:none}}
+@media (max-width:760px){:root{--header:66px}.brand .brand-logo{height:40px}.nav-end .btn-wa{display:none}}
 
 /* =====================================================================
    Abertura (hero)
@@ -192,43 +201,51 @@ header.top.hide{transform:translateY(-100%)}
   linear-gradient(90deg,var(--grid-line) 1px,transparent 1px) 0 0/56px 56px,
   linear-gradient(180deg,var(--c-deep) 0%,var(--c-deep-2) 100%);
  -webkit-mask-image:linear-gradient(180deg,#000 70%,rgba(0,0,0,.85));mask-image:linear-gradient(180deg,#000 70%,rgba(0,0,0,.85))}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(40px,5vw,80px);align-items:center;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(120px,11vw,168px)}
-.hero-kicker{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:var(--r-full);background:rgba(255,255,255,.05);border:1px solid var(--c-dark-line);font-size:var(--fs-xs);font-weight:600;color:var(--c-on-dark-2);margin-bottom:26px}
-.hero-kicker .ic{width:16px;height:16px;padding:3px;box-sizing:content-box;border-radius:50%;background:rgba(30,107,255,.25);color:var(--c-sky)}
-.hero h1{color:#fff;font-size:var(--fs-h1);font-weight:750;letter-spacing:-.035em;line-height:1.02}
-.hero h1 em{font-style:normal;color:#7FAAFF}
-.hero-copy>p:not(.hero-meta){margin-top:24px;font-size:var(--fs-lead);line-height:1.6;color:var(--c-on-dark-2);max-width:33em}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:clamp(40px,4vw,64px);align-items:center;padding-top:clamp(48px,5.5vw,84px);padding-bottom:clamp(120px,11vw,164px)}
+.hero-brand span{white-space:nowrap}
+@media (max-width:560px){.hero .hero-brand{letter-spacing:.1em;gap:4px 10px}.hero .hero-brand::after{display:none}}
+.hero-brand{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-bottom:22px;font-size:var(--fs-xs);font-weight:650;letter-spacing:.16em;text-transform:uppercase;color:var(--c-on-dark-2)}
+.hero-brand b{font-weight:800;font-stretch:125%;letter-spacing:.06em;color:#fff;font-size:15px}
+.hero-brand::after{content:"";flex:0 1 64px;height:1px;background:linear-gradient(90deg,rgba(141,182,255,.6),transparent)}
+.hero-kicker{display:inline-flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:var(--r-full);background:rgba(255,255,255,.06);border:1px solid var(--c-dark-line);font-size:var(--fs-xs);font-weight:600;color:var(--c-on-dark-2);margin-bottom:24px}
+.hero-kicker .ic{width:16px;height:16px;padding:3px;box-sizing:content-box;border-radius:50%;background:rgba(30,107,255,.28);color:var(--c-sky)}
+.hero h1{color:#fff;font-size:var(--fs-h1);font-weight:750;font-stretch:100%;letter-spacing:-.032em;line-height:1.06}
+.hero h1 em{font-style:normal;color:#86B0FF}
+.hero-copy>p:not(.hero-meta){margin-top:22px;font-size:var(--fs-lead);line-height:1.6;color:var(--c-on-dark-2);max-width:34em}
 .hero-copy>p b{color:#fff;font-weight:650}
-.act{margin-top:34px;display:flex;flex-wrap:wrap;gap:12px}
-.checks{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px}
-.checks li{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--c-on-dark-2);font-weight:500}
-.checks .ic{width:18px;height:18px;padding:2px;box-sizing:content-box;border-radius:50%;background:rgba(37,211,102,.14);color:var(--c-wa);stroke-width:2.6}
-.hero-meta{margin-top:26px;padding-top:22px;border-top:1px solid var(--c-dark-line);font-size:var(--fs-sm);color:var(--c-on-dark-3);max-width:33em}
+.act{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.hero .act .btn{min-height:52px;padding:0 24px}
+.checks{list-style:none;margin:28px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 24px}
+.checks li{display:flex;align-items:center;gap:8px;font-size:var(--fs-sm);color:var(--c-on-dark-2);font-weight:550}
+.checks .ic{width:18px;height:18px;padding:2px;box-sizing:content-box;border-radius:50%;background:rgba(141,182,255,.14);color:var(--c-sky);stroke-width:2.6}
+.hero-meta{margin-top:26px;padding-top:20px;border-top:1px solid var(--c-dark-line);font-size:var(--fs-sm);color:var(--c-on-dark-3);max-width:34em}
 .hero-meta a{color:#fff;font-weight:650;text-decoration:none}
 .hero-meta a:hover{text-decoration:underline}
 
-/* composição: foto da bancada com o assistente na frente */
-.hero-visual{position:relative;display:grid;justify-items:end}
-.hero-photo{position:absolute;top:-8px;right:0;width:82%;height:calc(100% - 60px);margin:0;border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--c-dark-line);box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
-.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
-.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(200deg,transparent 30%,rgba(5,13,36,.55) 100%)}
-.hero-chip{position:absolute;right:18px;top:18px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--r-full);background:rgba(5,13,36,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);font-size:var(--fs-xs);font-weight:600;color:#fff}
+/* composição: foto da bancada sangrando até a borda direita, assistente no canto inferior esquerdo */
+.hero-visual{position:relative;min-height:640px}
+.hero-photo{position:absolute;top:0;bottom:96px;left:22%;right:calc(-1 * (100vw - min(100vw, var(--maxw))) / 2 - var(--gutter));margin:0;border-radius:var(--r-xl) 0 0 var(--r-xl);overflow:hidden;border:1px solid var(--c-dark-line);border-right:0;box-shadow:0 40px 80px -30px rgba(0,0,0,.7)}
+.hero-photo img{width:100%;height:100%;object-fit:cover;object-position:62% 55%}
+.hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,13,36,.35),transparent 35%),linear-gradient(180deg,transparent 55%,rgba(5,13,36,.6));pointer-events:none}
+.hero-chip{position:absolute;right:22px;top:18px;z-index:2;display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--r-full);background:rgba(5,13,36,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.14);font-size:var(--fs-xs);font-weight:600;color:#fff}
 .hero-chip .ic{width:16px;height:16px;color:var(--c-sky)}
 
 /* assistente de pré-diagnóstico (atalho no topo) */
-.dx{position:relative;z-index:1;justify-self:start;width:min(100%,400px);margin-top:150px;background:rgba(255,255,255,.98);color:var(--c-ink);border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.6);box-shadow:0 40px 80px -24px rgba(0,0,0,.6),0 0 0 1px rgba(10,31,92,.06);overflow:hidden}
-.dx-head{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--c-line);background:linear-gradient(180deg,#fff,var(--c-bg))}
+.dx :focus-visible{outline-color:var(--c-blue)}
+.dx{position:absolute;left:0;bottom:0;z-index:1;width:min(100%,348px);background:#fff;color:var(--c-ink);border-radius:var(--r-lg);border:1px solid rgba(255,255,255,.6);box-shadow:0 40px 80px -24px rgba(0,0,0,.6),0 0 0 1px rgba(10,31,92,.06);overflow:hidden}
+.dx-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--c-line);background:linear-gradient(180deg,#fff,var(--c-bg))}
 .dx-av{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,var(--c-blue),var(--c-navy));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
 .dx-av .ic{width:19px;height:19px}
 .dx-head b{display:block;font-size:var(--fs-sm);font-weight:700;color:var(--c-ink);line-height:1.25}
 .dx-head small{display:flex;align-items:center;gap:6px;font-size:var(--fs-2xs);color:var(--c-muted);font-weight:550}
 .dx-head small i{width:6px;height:6px;border-radius:50%;background:#22C55E}
 .dx-free{margin-left:auto;padding:4px 9px;border-radius:var(--r-full);background:var(--c-ok-bg);color:var(--c-ok);font-size:var(--fs-2xs);font-weight:700;white-space:nowrap}
-.dx-body{padding:18px 18px 8px}
-.dx-q{font-size:18px;font-weight:700;letter-spacing:-.015em;color:var(--c-ink);line-height:1.3}
-.dx-sub{margin-top:4px;font-size:var(--fs-xs);color:var(--c-muted)}
-.dx ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:6px}
-.dx li button{width:100%;display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 12px;border-radius:var(--r-sm);border:1px solid var(--c-line);background:#fff;font:550 15px/1.3 var(--font);color:var(--c-ink);text-align:left;cursor:pointer;transition:border-color .16s,background-color .16s,box-shadow .16s,transform .16s var(--ease)}
+.dx-body{padding:14px 16px 6px}
+.dx-q{font-size:17px;font-weight:700;letter-spacing:-.015em;color:var(--c-ink);line-height:1.3}
+.dx-sub{margin-top:2px;font-size:var(--fs-xs);color:var(--c-muted)}
+@media (min-width:1101px){.dx-sub{display:none}.dx li button{font-size:14.5px}.dx li button .k{width:28px;height:28px}}
+.dx ul{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:6px}
+.dx li button{width:100%;display:flex;align-items:center;gap:10px;min-height:42px;padding:5px 10px;border-radius:var(--r-sm);border:1px solid var(--c-line);background:#fff;font:550 15px/1.3 var(--font);color:var(--c-ink);text-align:left;cursor:pointer;transition:border-color .16s,background-color .16s,box-shadow .16s,transform .16s var(--ease)}
 .dx li button .k{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--c-bg);color:var(--c-navy);flex-shrink:0;transition:background-color .16s,color .16s}
 .dx li button .k .ic{width:17px;height:17px}
 .dx li button .go{margin-left:auto;width:16px;height:16px;color:var(--c-subtle);transition:transform .2s var(--ease),color .16s}
@@ -236,19 +253,19 @@ header.top.hide{transform:translateY(-100%)}
 .dx li button:hover .k{background:var(--c-blue);color:#fff}
 .dx li button:hover .go{color:var(--c-blue);transform:translateX(3px)}
 .dx li button:active{transform:scale(.985)}
-.dx-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 18px 16px;font-size:var(--fs-xs);color:var(--c-muted)}
+.dx-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 16px 12px;font-size:var(--fs-xs);color:var(--c-muted)}
 .dx-foot button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 0;font:650 var(--fs-sm) var(--font);color:var(--c-blue-600);cursor:pointer}
 .dx-foot button:hover{text-decoration:underline;text-underline-offset:4px}
 
 @media (max-width:1100px){
- .hero-grid{grid-template-columns:minmax(0,1fr) minmax(320px,400px)}
+ .hero-grid{grid-template-columns:minmax(0,1fr) minmax(320px,380px)}
+ .hero-visual{min-height:0}
  .hero-photo{display:none}
- .dx{margin-top:0;justify-self:end}
+ .dx{position:relative;width:100%}
 }
 @media (max-width:900px){
  .hero-grid{grid-template-columns:1fr;gap:48px;padding-top:40px;padding-bottom:120px}
- .hero-visual{justify-items:stretch}
- .dx{justify-self:stretch;width:100%;max-width:560px}
+ .dx{max-width:560px}
 }
 @media (max-width:560px){
  .act .btn{flex:1 1 100%}
@@ -279,7 +296,7 @@ header.top.hide{transform:translateY(-100%)}
 .brands-label b{display:block;color:var(--c-ink);font-size:var(--fs-body);font-weight:700;letter-spacing:-.01em}
 .brands-label span{display:block;margin-top:4px;font-size:var(--fs-xs);color:var(--c-muted);line-height:1.5}
 .brand-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));border:1px solid var(--c-line);border-radius:var(--r-md);overflow:hidden;background:#fff}
-.brand-row li{display:grid;place-items:center;min-height:76px;padding:0 10px;font-size:clamp(17px,1.2vw + 8px,22px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;color:#7C8AA0;transition:color .25s ease,background-color .25s ease}
+.brand-row li{display:grid;place-items:center;min-height:84px;padding:0 10px;font-size:clamp(17px,1.2vw + 8px,22px);font-weight:800;font-stretch:112%;letter-spacing:-.02em;color:#6B7A92;filter:grayscale(1);transition:color .25s ease,background-color .25s ease}
 .brand-row li+li{border-left:1px solid var(--c-line)}
 @media (hover:hover){.brand-row li:hover{color:var(--c-ink);background:var(--c-bg)}}
 @media (max-width:900px){.brands-in{grid-template-columns:1fr}.brand-row{grid-template-columns:repeat(3,minmax(0,1fr))}.brand-row li:nth-child(4){border-left:0}.brand-row li:nth-child(n+4){border-top:1px solid var(--c-line)}}
@@ -315,19 +332,25 @@ header.top.hide{transform:translateY(-100%)}
 .bento>.tiles{display:contents}
 
 /* cartão de serviço */
-.tile,.feature{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--c-line);border-radius:var(--r-lg);overflow:hidden;transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .25s ease}
+.tile,.feature{position:relative;display:flex;flex-direction:column;background:#fff;border:1px solid var(--c-line);border-radius:var(--r-lg);overflow:hidden;box-shadow:var(--sh-xs);transition:transform .45s var(--ease),box-shadow .45s var(--ease),border-color .25s ease}
 .tile .media,.feature .media{position:relative;overflow:hidden;background:var(--c-bg)}
 .tile img,.feature img{width:100%;height:100%;aspect-ratio:16/10;object-fit:cover;transition:transform .8s var(--ease),scale 1.4s var(--ease)}
-.tile .body,.feature .txt{position:relative;display:flex;flex-direction:column;flex:1;padding:18px 20px 14px}
+.tile .body,.feature .txt{position:relative;display:flex;flex-direction:column;flex:1;padding:18px 20px 12px}
 .tile h4{font-size:var(--fs-h4);padding-right:34px;transition:color .2s ease}
-.tile p{margin:8px 0 12px;font-size:var(--fs-sm);line-height:1.55;color:var(--c-muted);flex:1}
+.tile p{margin:6px 0 10px;font-size:var(--fs-sm);line-height:1.55;color:var(--c-muted)}
+.tags{list-style:none;margin:2px 0 12px;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.tags li{display:inline-flex;align-items:center;gap:6px;min-height:28px;padding:0 10px;border-radius:var(--r-full);background:var(--c-bg);border:1px solid var(--c-line);font-size:var(--fs-xs);font-weight:600;color:var(--c-text)}
+.tags li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--c-blue)}
+.tile.wide .body{justify-content:center;padding:22px 24px 16px}
+.tile.wide .ask{margin-top:4px}
 .tile:not(.cta-tile) .body::before,.feature .txt::before{counter-increment:svc;content:counter(svc,decimal-leading-zero);position:absolute;right:18px;top:20px;font-size:var(--fs-2xs);font-weight:700;letter-spacing:.06em;color:var(--c-subtle);font-variant-numeric:tabular-nums}
 @media (hover:hover){
  .tile:hover,.feature:hover{transform:translateY(-3px);box-shadow:var(--sh-md);border-color:var(--c-line-2)}
  .tile:hover h4{color:var(--c-blue-600)}
  .tile:hover img,.feature:hover img{transform:scale(1.04)}
 }
-.ask{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:40px;margin-top:auto;font-weight:650;font-size:var(--fs-sm);color:var(--c-ink);text-decoration:none;border-radius:var(--r-xs)}
+.ask{align-self:stretch;display:flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;padding-top:10px;border-top:1px solid var(--c-line);font-weight:650;font-size:var(--fs-sm);color:var(--c-ink);text-decoration:none;border-radius:0}
+.ask .arr{margin-left:auto}
 .ask .ic-wa{width:18px;height:18px;color:#1FAF54}
 .ask .arr{width:16px;height:16px;color:var(--c-subtle);transition:transform .2s var(--ease),color .2s}
 .ask:hover{color:var(--c-blue-600)}.ask:hover .arr{transform:translateX(4px);color:var(--c-blue)}
@@ -441,7 +464,7 @@ header.top.hide{transform:translateY(-100%)}
 .tg-back[hidden]{display:none}
 .tg-back:hover{border-color:var(--c-blue);color:var(--c-blue-600)}
 .tg-back:active{transform:scale(.95)}
-.tg-prog{flex:1;height:6px;border-radius:var(--r-full);background:var(--c-line);overflow:hidden}
+.tg-prog{flex:1;height:8px;border-radius:var(--r-full);background:#DDE5F0;overflow:hidden;box-shadow:inset 0 1px 1px rgba(11,21,51,.06)}
 .tg-prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--c-blue),#5C95FF);border-radius:var(--r-full);transition:width .4s var(--ease)}
 .tg-step{font-size:var(--fs-xs);font-weight:600;color:var(--c-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .tg-body{padding:30px 30px 32px}
@@ -530,6 +553,14 @@ textarea.tg-input{min-height:120px;resize:vertical;line-height:1.5}
 .tg-ok .ic{width:76px;height:76px;border-radius:50%;background:var(--c-ok-bg);color:var(--c-ok);display:grid;place-items:center;margin:0 auto 18px;stroke:none;box-shadow:0 0 0 10px rgba(21,128,61,.06)}
 .tg-ok .tg-eyebrow{font-variant-numeric:tabular-nums}
 .tg-small{font-size:var(--fs-xs);color:var(--c-muted);margin-top:14px}
+.tg-note{display:flex;gap:10px;align-items:flex-start;margin:0;padding:14px 24px;border-top:1px solid var(--c-line);background:var(--c-bg);font-size:var(--fs-xs);line-height:1.5;color:var(--c-muted)}
+.tg-note .ic{width:16px;height:16px;margin-top:2px;color:var(--c-blue-600)}
+.tg-next{list-style:none;counter-reset:n;margin:24px auto 4px;padding:0;max-width:520px;display:grid;gap:8px;text-align:left}
+.tg-next li{counter-increment:n;position:relative;padding:12px 14px 12px 52px;border-radius:var(--r-md);border:1px solid var(--c-line);background:#fff}
+.tg-next li::before{content:counter(n);position:absolute;left:14px;top:12px;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;background:var(--c-blue-50);color:var(--c-blue-600);font-size:13px;font-weight:700}
+.tg-next b{display:block;font-size:var(--fs-sm);color:var(--c-ink)}
+.tg-next span{display:block;font-size:var(--fs-xs);color:var(--c-muted)}
+@media (max-width:560px){.tg-note{padding:12px 16px}}
 .tg-anim{animation:tgIn .3s var(--ease)}
 @keyframes tgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .tg-anim .tg-opts>*,.tg-anim .tg-chips>*{animation:rise .45s var(--ease) both}
@@ -563,18 +594,18 @@ textarea.tg-input{min-height:120px;resize:vertical;line-height:1.5}
 .biz .lead{margin-top:16px;font-size:var(--fs-lead);max-width:34em;color:var(--c-on-dark-2)}
 .biz-cta{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:24px;border-radius:var(--r-lg);background:rgba(255,255,255,.04);border:1px solid var(--c-dark-line)}
 .biz-cta b{color:#fff;font-size:var(--fs-body);font-weight:700}
-.biz-cta span{font-size:var(--fs-sm);color:var(--c-on-dark-3)}
+.biz-cta span{font-size:var(--fs-sm);color:var(--c-on-dark-2)}
 .biz-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .biz .media{grid-row:span 3;margin:0;position:relative;overflow:hidden;border-radius:var(--r-lg);border:1px solid var(--c-dark-line);min-height:300px}
 .biz .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;scale:1.08}
 .biz .media::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(5,13,36,.85))}
 .biz .media figcaption{position:absolute;left:18px;right:18px;bottom:16px;z-index:1;font-size:var(--fs-sm);color:#fff;font-weight:600}
 .biz-list{display:contents;list-style:none}
-.biz-list li{display:flex;flex-direction:column;gap:12px;padding:22px;border-radius:var(--r-lg);background:rgba(255,255,255,.035);border:1px solid var(--c-dark-line);transition:background-color .25s ease,border-color .25s ease,transform .35s var(--ease)}
+.biz-list li{display:flex;flex-direction:column;gap:12px;padding:24px;border-radius:var(--r-lg);background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.025));border:1px solid var(--c-dark-line);transition:background-color .25s ease,border-color .25s ease,transform .35s var(--ease)}
 @media (hover:hover){.biz-list li:hover{background:rgba(255,255,255,.06);border-color:rgba(141,182,255,.3);transform:translateY(-3px)}}
 .biz-list .ico{width:40px;height:40px;border-radius:11px;background:rgba(141,182,255,.1);border:1px solid rgba(141,182,255,.2);color:var(--c-sky);display:grid;place-items:center}
 .biz-list b{display:block;color:#fff;font-weight:700;font-size:var(--fs-body);line-height:1.3;letter-spacing:-.01em}
-.biz-list span{display:block;margin-top:4px;font-size:var(--fs-sm);color:var(--c-on-dark-3);line-height:1.5}
+.biz-list span{display:block;margin-top:6px;font-size:var(--fs-sm);color:var(--c-on-dark-2);line-height:1.55}
 @media (max-width:1000px){.biz-top{grid-template-columns:minmax(0,1fr);align-items:start}.biz-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.biz .media{grid-column:1/-1;grid-row:auto;min-height:0;aspect-ratio:16/8}}
 @media (max-width:600px){.biz-grid{grid-template-columns:1fr}.biz .media{aspect-ratio:4/3}.biz-cta .btn{width:100%}}
 
@@ -588,8 +619,10 @@ textarea.tg-input{min-height:120px;resize:vertical;line-height:1.5}
 .faq-box p{font-size:var(--fs-sm);margin-bottom:16px;color:var(--c-muted)}
 .faq-list{border-top:1px solid var(--c-line)}
 .faq details{border-bottom:1px solid var(--c-line)}
-.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:68px;padding:18px 4px;font-weight:650;font-size:var(--fs-body);line-height:1.4;color:var(--c-ink);letter-spacing:-.01em;border-radius:var(--r-xs);transition:color .2s ease}
-.faq summary:hover{color:var(--c-blue-600)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:70px;padding:18px 12px;margin:0 -12px;font-weight:650;font-size:var(--fs-body);line-height:1.4;color:var(--c-ink);letter-spacing:-.01em;border-radius:var(--r-xs);transition:color .2s ease}
+.faq summary:hover{color:var(--c-blue-600);background:var(--c-bg)}
+.faq summary:focus-visible{outline-offset:-2px;border-radius:var(--r-sm)}
+.faq details[open] summary{color:var(--c-navy)}
 .faq summary::-webkit-details-marker{display:none}
 .faq summary::after{content:"";flex-shrink:0;width:30px;height:30px;border-radius:50%;border:1px solid var(--c-line-2);background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230B1533' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center/13px no-repeat;transition:transform .3s var(--ease),background-color .2s ease,border-color .2s ease}
 .faq details[open] summary::after{transform:rotate(45deg);background-color:var(--c-blue-50);border-color:var(--c-blue-100)}
@@ -650,10 +683,30 @@ textarea.tg-input{min-height:120px;resize:vertical;line-height:1.5}
 /* =====================================================================
    Rodapé
    ===================================================================== */
-footer{position:relative;background:var(--c-deep);color:var(--c-on-dark-3);font-size:var(--fs-sm);overflow:hidden;isolation:isolate}
+footer{position:relative;background:var(--c-deep);color:var(--c-on-dark-2);font-size:var(--fs-sm);overflow:hidden;isolation:isolate}
 footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(50% 80% at 50% 120%,rgba(30,107,255,.25),transparent 70%)}
 .foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1.1fr;gap:40px;padding-top:clamp(56px,6vw,80px);padding-bottom:40px}
-.foot p{margin-top:16px;max-width:24em;line-height:1.6}
+.foot p{margin-top:18px;max-width:24em;line-height:1.6}
+.foot .brand-logo{height:50px;width:auto}
+.foot-bottom{color:var(--c-on-dark-3)}
+
+/* =====================================================================
+   Credibilidade (pronto para uso futuro, ainda sem conteúdo publicado)
+   Use somente fotos reais da assistência e avaliações reais de clientes.
+   ===================================================================== */
+.proof-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.proof-photo{position:relative;margin:0;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--c-line);background:var(--c-bg)}
+.proof-photo img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.proof-photo figcaption{padding:12px 16px;font-size:var(--fs-sm);color:var(--c-muted)}
+.proof-photo.wide{grid-column:span 2}
+.before-after{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--c-line)}
+.before-after span{position:absolute;top:12px;padding:4px 10px;border-radius:var(--r-full);background:rgba(5,13,36,.75);color:#fff;font-size:var(--fs-2xs);font-weight:700}
+.review{display:flex;flex-direction:column;gap:14px;padding:24px;border-radius:var(--r-lg);background:#fff;border:1px solid var(--c-line);box-shadow:var(--sh-xs)}
+.review blockquote{margin:0;font-size:var(--fs-body);color:var(--c-ink);line-height:1.55}
+.review cite{font-style:normal;font-size:var(--fs-sm);color:var(--c-muted)}
+.review cite b{display:block;color:var(--c-ink)}
+@media (max-width:900px){.proof-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:560px){.proof-grid{grid-template-columns:1fr}.proof-photo.wide{grid-column:auto}}
 .foot .btn{margin-top:22px}
 .foot h3{color:#fff;font-size:var(--fs-xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px}
 .foot ul{list-style:none;margin:0;padding:0}
@@ -666,7 +719,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 .foot .hours b{color:#fff;font-weight:600}
 .foot-bottom{border-top:1px solid var(--c-dark-line);padding-top:20px;padding-bottom:24px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:var(--fs-xs)}
 .wordmark{overflow:hidden;padding:0 var(--gutter);margin-top:4px;line-height:.78;text-align:center;user-select:none;pointer-events:none}
-.wordmark span{display:inline-block;white-space:nowrap;font-size:min(12.2vw,170px);font-weight:800;font-stretch:125%;letter-spacing:-.04em;background:linear-gradient(180deg,rgba(141,182,255,.16),rgba(141,182,255,.02) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.wordmark span{display:inline-block;white-space:nowrap;font-size:min(12.2vw,170px);font-weight:800;font-stretch:125%;letter-spacing:-.04em;background:linear-gradient(180deg,rgba(141,182,255,.22),rgba(141,182,255,.03) 85%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wordmark i{display:inline-block;font-style:normal;transform:translateY(60%);opacity:0;transition:transform 1.2s var(--ease),opacity 1.2s var(--ease);transition-delay:calc(var(--d,0) * 1ms);background:inherit;-webkit-background-clip:text;background-clip:text}
 .wordmark.in i{transform:none;opacity:1}
 @media (max-width:900px){.foot{grid-template-columns:1fr 1fr}.foot>div:first-child{grid-column:1/-1}}
@@ -703,7 +756,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 /* abertura */
 .hero-copy>*{animation:rise .8s var(--ease) both}
-.hero-copy>:nth-child(1){animation-delay:.05s}.hero-copy>:nth-child(3){animation-delay:.45s}.hero-copy>:nth-child(4){animation-delay:.55s}.hero-copy>:nth-child(5){animation-delay:.63s}.hero-copy>:nth-child(6){animation-delay:.7s}
+.hero-copy>:nth-child(1){animation-delay:0s}.hero-copy>:nth-child(2){animation-delay:.06s}.hero-copy>:nth-child(4){animation-delay:.45s}.hero-copy>:nth-child(5){animation-delay:.55s}.hero-copy>:nth-child(6){animation-delay:.63s}.hero-copy>:nth-child(7){animation-delay:.7s}
 .hero-copy>h1{animation:none}
 .hero-photo{animation:photoIn 1.2s var(--ease) .15s both}
 @keyframes photoIn{from{opacity:0;transform:translateY(16px) scale(.98)}}
@@ -776,7 +829,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 <header class="top">
 <div class="wrap nav">
 <a class="brand" href="/" aria-label="SANAYTHLE – Soluções em Tecnologia, voltar ao início">
-<img class="brand-logo" src="/img/brand/logo-horizontal-88.webp" srcset="/img/brand/logo-horizontal-88.webp 1x, /img/brand/logo-horizontal-132.webp 1.5x, /img/brand/logo-horizontal-132.png 3x" alt="SANAYTHLE – Soluções em Tecnologia" width="181" height="40">
+<img class="brand-logo" src="/img/brand/logo-horizontal-88.webp" srcset="/img/brand/logo-horizontal-88.webp 1x, /img/brand/logo-horizontal-132.webp 1.5x, /img/brand/logo-horizontal-132.png 3x" alt="SANAYTHLE – Soluções em Tecnologia" width="217" height="48">
 </a>
 <nav class="links" id="menu" aria-label="Menu principal">
 <a href="#servicos">Serviços</a>
@@ -799,6 +852,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 <div class="hero-bg" aria-hidden="true"></div>
 <div class="wrap hero-grid">
 <div class="hero-copy">
+<p class="hero-brand"><b>SANAYTHLE</b><span>Soluções em Tecnologia</span></p>
 <span class="hero-kicker"><svg class="ic" aria-hidden="true"><use href="#i-pin"/></svg>Assistência técnica no Icuí-Guajará, Ananindeua - PA</span>
 <h1>Conserto de computadores e impressoras em <em>Ananindeua</em></h1>
 <p>Seu equipamento parou ou ficou lento? Você <b>aprova o orçamento antes</b> de qualquer serviço, e o conserto sai <b>com garantia</b>. Atendemos todas as marcas.</p>
@@ -821,7 +875,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 <div class="dx" role="region" aria-label="Começar pré-diagnóstico">
 <div class="dx-head">
 <span class="dx-av"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></span>
-<div><b>Assistente de pré-diagnóstico</b><small><i></i>Leva cerca de 1 minuto</small></div>
+<div><b>Pré-diagnóstico online</b><small><i></i>Leva cerca de 1 minuto</small></div>
 <span class="dx-free">Grátis</span>
 </div>
 <div class="dx-body">
@@ -845,7 +899,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 <section class="trust" aria-label="Garantias do atendimento">
 <div class="wrap"><ul>
 <li class="rv"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg></span><div><b>Orçamento antes</b><span>Você aprova o valor antes do conserto.</span></div></li>
-<li class="rv"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><b>Garantia de 90 dias</b><span>Em alguns casos, 30 dias, informado no orçamento.</span></div></li>
+<li class="rv"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg></span><div><b>Garantia de até 90 dias</b><span>O prazo de cada serviço vem escrito no orçamento.</span></div></li>
 <li class="rv"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg></span><div><b>Todas as marcas</b><span>HP, Epson, Canon, Brother, Dell, Lenovo e outras.</span></div></li>
 <li class="rv"><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-building"/></svg></span><div><b>Empresas</b><span>Atendimento no local e contrato mensal.</span></div></li>
 </ul></div>
@@ -904,8 +958,8 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 <article class="tile rv"><div class="media"><img src="img/limpeza.webp" alt="Cooler empoeirado sendo limpo com pincel e jato de ar" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Limpeza interna</h4><p>Remoção da poeira de coolers e dissipadores e troca da pasta térmica para acabar com o superaquecimento.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Limpeza interna" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
 <article class="tile rv"><div class="media"><img src="img/componentes.webp" alt="Técnico com luvas trocando a fonte de alimentação de um gabinete aberto" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Troca de componentes</h4><p>Fonte, cooler, HD, placa de vídeo e outras peças com defeito ou desgaste.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Troca de componentes" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
 <article class="tile rv"><div class="media"><img src="img/diagnostico.webp" alt="Técnico medindo uma placa-mãe com multímetro sob lupa iluminada" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Diagnóstico de defeitos</h4><p>Testes com multímetro e equipamento de bancada para achar a causa real do problema.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Diagnóstico de defeitos" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
-<article class="tile rv wide"><div class="media"><img src="img/ssd.webp" alt="Mãos instalando um SSD NVMe no slot da placa de um notebook aberto" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Instalação de SSD</h4><p>O computador liga em segundos e os programas abrem mais rápido. Seus arquivos são transferidos.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Instalação de SSD" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
-<article class="tile rv wide"><div class="media"><img src="img/memoria.webp" alt="Dedos encaixando um pente de memória RAM no slot da placa-mãe" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Expansão de memória</h4><p>Mais memória RAM para usar vários programas ao mesmo tempo sem travar.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Expansão de memória" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
+<article class="tile rv wide"><div class="media"><img src="img/ssd.webp" alt="Mãos instalando um SSD NVMe no slot da placa de um notebook aberto" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Instalação de SSD</h4><p>O computador liga em segundos e os programas abrem mais rápido. Seus arquivos são transferidos.</p><ul class="tags"><li>Sistema mais rápido</li><li>Arquivos transferidos</li></ul><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Instalação de SSD" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
+<article class="tile rv wide"><div class="media"><img src="img/memoria.webp" alt="Dedos encaixando um pente de memória RAM no slot da placa-mãe" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Expansão de memória</h4><p>Mais memória RAM para usar vários programas ao mesmo tempo sem travar.</p><ul class="tags"><li>Mais memória RAM</li><li>Vários programas abertos</li></ul><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Expansão de memória" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
 </div>
 </div>
 </div>
@@ -914,12 +968,12 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 <div class="group-head"><h3><span class="ico"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg></span>Impressoras</h3><span>Jato de tinta e laser · 6 serviços</span></div>
 <div class="bento">
 <div class="tiles">
-<article class="tile rv wide"><div class="media"><img src="img/preventiva.webp" alt="Técnico limpando o interior de uma impressora aberta com pincel e pano" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Manutenção preventiva</h4><p>Limpeza dos mecanismos internos e revisão geral para evitar defeitos.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Manutenção preventiva" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
+<article class="tile rv wide"><div class="media"><img src="img/preventiva.webp" alt="Técnico limpando o interior de uma impressora aberta com pincel e pano" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Manutenção preventiva</h4><p>Limpeza dos mecanismos internos e revisão geral para evitar defeitos.</p><ul class="tags"><li>Limpeza dos mecanismos</li><li>Revisão geral</li></ul><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Manutenção preventiva" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
 <article class="tile rv"><div class="media"><img src="img/cabecote.webp" alt="Cabeçote de impressão sendo limpo com seringa, com manchas de tinta colorida" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Limpeza de cabeçote</h4><p>Desentupimento dos bicos para as cores voltarem vivas e a impressão nítida.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Limpeza de cabeçote" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
 <article class="tile rv"><div class="media"><img src="img/falhas.webp" alt="Folha com listras e cores falhadas ao lado de uma folha de teste perfeita" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Falhas de impressão</h4><p>Correção de listras, manchas, cores apagadas e impressões borradas.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Falhas de impressão" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
 <article class="tile rv"><div class="media"><img src="img/atolamento.webp" alt="Mãos retirando papel amassado preso nos roletes de uma impressora" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Papel enroscando</h4><p>Retirada de papel preso e troca dos roletes gastos que fazem o papel atolar.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Papel enroscando" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
 <article class="tile rv"><div class="media"><img src="img/pecas.webp" alt="Bancada com unidade fusora, roletes, engrenagens e cabo flat de impressora" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Troca de peças</h4><p>Roletes, unidade fusora, engrenagens e cabos, em impressoras de todas as marcas.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Troca de peças" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
-<article class="tile rv wide"><div class="media"><img src="img/erros.webp" alt="Técnico apontando para o painel de uma impressora com luzes de alerta laranja" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Luzes piscando e erros</h4><p>Solução para mensagens de erro e configuração no computador, na rede e no Wi-Fi.</p><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Luzes piscando e erros" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
+<article class="tile rv wide"><div class="media"><img src="img/erros.webp" alt="Técnico apontando para o painel de uma impressora com luzes de alerta laranja" width="960" height="640" loading="lazy" decoding="async"></div><div class="body"><h4>Luzes piscando e erros</h4><p>Solução para mensagens de erro e configuração no computador, na rede e no Wi-Fi.</p><ul class="tags"><li>Mensagens de erro</li><li>Rede e Wi-Fi</li></ul><a class="ask" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" data-wa="Luzes piscando e erros" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Pedir orçamento<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></a></div></article>
 </div>
 </div>
 <p class="note"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg>Atendemos impressoras de todas as marcas, como HP, Epson, Canon e Brother.</p>
@@ -970,6 +1024,7 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 <span class="tg-step"></span>
 </div>
 <div class="tg-body" aria-live="polite"></div>
+<p class="tg-note"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg><span>O pré-diagnóstico ajuda o técnico a entender o caso antes do atendimento. Ele não substitui a avaliação do equipamento na bancada, quando ela for necessária.</span></p>
 </div>
 </div>
 </div>
@@ -1037,6 +1092,20 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 </div>
 </section>
 
+<!--
+  MODELO PARA O FUTURO (não publicado): seção de credibilidade.
+  Só ative com fotos reais da assistência e avaliações reais, com autorização dos clientes.
+  <section class="sec" id="bancada">
+   <div class="wrap">
+    <div class="sec-head"><span class="eyebrow">Nossa bancada</span><h2>Serviços realizados</h2></div>
+    <div class="proof-grid">
+     <figure class="proof-photo wide"><img src="img/real/bancada.webp" alt="Descreva a foto real" loading="lazy"><figcaption>Descrição do serviço</figcaption></figure>
+     <figure class="proof-photo"><div class="before-after"><img src="img/real/antes.webp" alt="Antes"><img src="img/real/depois.webp" alt="Depois"></div><figcaption>Antes e depois</figcaption></figure>
+     <article class="review"><blockquote>Texto da avaliação real</blockquote><cite><b>Nome do cliente</b>Fonte da avaliação</cite></article>
+    </div>
+   </div>
+  </section>
+-->
 <section class="cta-band" aria-label="Fale com a Sanaythle">
 <div class="wrap">
 <div class="cta-card rv">
@@ -1371,7 +1440,7 @@ function render(){
    send();};
  }
  else if(st.id==='ok'){
-  body.innerHTML='<div class="tg-ok tg-anim"><div class="ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>'+head('Protocolo '+A.proto,'Pré-diagnóstico enviado'+(first()?', '+first():'')+'!','Um técnico da Sanaythle vai analisar as suas respostas e te chamar no WhatsApp '+fmtTel(A.tel)+(A.hora&&A.hora!=='Qualquer horário'?', no período da '+A.hora.toLowerCase():'')+'. Atendimento de segunda a sexta, das 8h às 17h30.')+'<div class="tg-actions" style="justify-content:center"><a class="tg-btn tg-wa" href="'+A.link+'" target="_blank" rel="noopener">'+WA_SVG+'Abrir o WhatsApp de novo</a><button type="button" class="tg-btn outline" data-restart>Fazer outro pré-diagnóstico</button></div><p class="tg-small">Se o WhatsApp não abriu, toque em "Abrir o WhatsApp de novo" e envie a mensagem.</p>'+(window.TG_PREVIEW?'<p class="tg-small">Prévia: no site publicado, as respostas também chegam no e-mail da Sanaythle.</p>':'')+'</div>';
+  body.innerHTML='<div class="tg-ok tg-anim"><div class="ic"><svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"/></svg></div>'+head('Protocolo '+A.proto,'Pré-diagnóstico enviado'+(first()?', '+first():'')+'!','Um técnico da Sanaythle vai analisar as suas respostas e te chamar no WhatsApp '+fmtTel(A.tel)+(A.hora&&A.hora!=='Qualquer horário'?', no período da '+A.hora.toLowerCase():'')+'. Atendimento de segunda a sexta, das 8h às 17h30.')+'<ol class="tg-next"><li><b>Análise das respostas</b><span>O técnico lê o seu pré-diagnóstico.</span></li><li><b>Retorno pelo WhatsApp</b><span>Ele te chama para orientar o próximo passo.</span></li><li><b>Avaliação, se necessário</b><span>Alguns defeitos só se confirmam com o equipamento na bancada.</span></li></ol><div class="tg-actions" style="justify-content:center"><a class="tg-btn tg-wa" href="'+A.link+'" target="_blank" rel="noopener">'+WA_SVG+'Abrir o WhatsApp de novo</a><button type="button" class="tg-btn outline" data-restart>Fazer outro pré-diagnóstico</button></div><p class="tg-small">Se o WhatsApp não abriu, toque em "Abrir o WhatsApp de novo" e envie a mensagem.</p>'+(window.TG_PREVIEW?'<p class="tg-small">Prévia: no site publicado, as respostas também chegam no e-mail da Sanaythle.</p>':'')+'</div>';
   body.querySelector('[data-restart]').onclick=function(){A={nome:A.nome,tel:A.tel};i=0;steps=[{id:'prob'}];render();};
  }
  save();
