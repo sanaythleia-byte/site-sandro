@@ -257,6 +257,12 @@ header.top.hide{transform:translateY(-100%)}
 .dx-foot button{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;background:none;border:0;padding:8px 0;font:650 var(--fs-sm) var(--font);color:var(--c-blue-600);cursor:pointer}
 .dx-foot button:hover{text-decoration:underline;text-underline-offset:4px}
 
+/* tablet deitado e notebooks pequenos: cartão mais estreito para a foto aparecer */
+@media (min-width:1101px) and (max-width:1279px){
+ .hero-grid{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}
+ .hero-photo{left:26%}
+ .dx{width:min(100%,340px)}
+}
 @media (max-width:1100px){
  .hero-grid{grid-template-columns:minmax(0,1fr) minmax(320px,380px)}
  .hero-visual{min-height:0}
@@ -783,6 +789,56 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 /* toque: sem efeitos de passar o mouse presos */
 @media (hover:none){.tile:hover,.feature:hover{transform:none;box-shadow:none}.tile:hover img,.feature:hover img{transform:none}}
 
+/* ---------- barra fixa de ações (celular) ---------- */
+.m-bar{display:none}
+@media (max-width:760px){
+ .m-bar{position:fixed;left:0;right:0;bottom:0;z-index:61;display:grid;grid-template-columns:1fr 1.2fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.95);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-top:1px solid var(--c-line);box-shadow:0 -12px 30px -18px rgba(11,21,51,.35);transition:transform .32s var(--ease),visibility 0s linear 0s}
+ .m-bar.away{transform:translateY(110%);visibility:hidden;transition:transform .24s var(--ease),visibility 0s linear .24s}
+ .m-bar .btn{min-height:48px;padding:0 12px;font-size:15px;white-space:nowrap;gap:8px}
+ .m-bar .btn .ic,.m-bar .btn .ic-wa{width:20px;height:20px}
+ .wa-float{display:none}
+ footer{padding-bottom:72px}
+}
+
+/* ---------- seletor "qual é o seu equipamento?" ---------- */
+.picker{padding:clamp(40px,4.5vw,64px) 0 0}
+.pick-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:8px 24px;margin-bottom:20px;padding-top:clamp(40px,4vw,56px);border-top:1px solid var(--c-line)}
+.pick-head h2{font-size:var(--fs-h3)}
+.pick-head p{color:var(--c-muted);font-size:var(--fs-sm);max-width:30em}
+.pick-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.pick{position:relative;display:flex;flex-direction:column;gap:14px;padding:22px;border-radius:var(--r-lg);background:linear-gradient(180deg,#fff,var(--c-bg));border:1px solid var(--c-line);box-shadow:var(--sh-xs);transition:border-color .25s ease,box-shadow .35s var(--ease),transform .35s var(--ease)}
+@media (hover:hover){.pick:hover{border-color:#B9CCF2;box-shadow:var(--sh-md);transform:translateY(-2px)}}
+.pick-top{display:flex;align-items:center;gap:14px}
+.pick-ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:linear-gradient(140deg,var(--c-blue),var(--c-navy));color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 8px 18px -8px rgba(30,107,255,.6);flex-shrink:0}
+.pick-ic .ic{width:24px;height:24px}
+.pick-top h3{font-size:var(--fs-h4)}
+.pick-top div span{font-size:var(--fs-xs);color:var(--c-muted);font-weight:600}
+.pick-l{font-size:var(--fs-2xs);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--c-subtle)}
+.pick-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:-6px}
+.pick-chips button{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 14px;border-radius:var(--r-full);border:1px solid var(--c-line-2);background:#fff;font:600 var(--fs-sm)/1.2 var(--font);color:var(--c-ink);cursor:pointer;transition:border-color .16s,background-color .16s,color .16s,transform .16s var(--ease)}
+.pick-chips button::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c-blue);transition:transform .2s var(--ease)}
+.pick-chips button:hover{border-color:var(--c-blue);background:var(--c-blue-50);color:var(--c-blue-700)}
+.pick-chips button:hover::before{transform:scale(1.4)}
+.pick-chips button:active{transform:scale(.97)}
+.pick-go{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;min-height:44px;margin-top:auto;padding:0;border:0;background:none;font:650 var(--fs-sm) var(--font);color:var(--c-blue-600);cursor:pointer}
+.pick-go .arr{width:18px;height:18px;transition:transform .25s var(--ease)}
+.pick-go:hover .arr{transform:translateX(3px)}
+.pick-go:hover{text-decoration:underline;text-underline-offset:4px}
+@media (max-width:700px){.pick-grid{grid-template-columns:1fr}.pick{padding:18px}}
+
+/* ---------- movimento: leitura da bancada na foto do topo ---------- */
+.hero-photo .scan{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.hero-photo .scan::before{content:"";position:absolute;left:0;right:0;top:0;height:38%;background:linear-gradient(180deg,transparent,rgba(30,107,255,.12) 80%,rgba(141,182,255,.55) 99%,rgba(255,255,255,.8));transform:translateY(-105%);animation:scan 8s cubic-bezier(.45,0,.55,1) 1.4s infinite}
+@keyframes scan{0%{transform:translateY(-105%)}38%{transform:translateY(270%)}100%{transform:translateY(270%)}}
+.hero-chip i{width:7px;height:7px;border-radius:50%;background:#22C55E;box-shadow:0 0 0 3px rgba(34,197,94,.25);animation:pulse 2.4s ease-in-out infinite}
+
+/* ---------- movimento: troca de perguntas com direção ---------- */
+.tg-anim[data-dir="f"]{animation:tgF .34s var(--ease)}
+.tg-anim[data-dir="b"]{animation:tgB .34s var(--ease)}
+@keyframes tgF{from{opacity:0;transform:translateX(18px)}to{opacity:1;transform:none}}
+@keyframes tgB{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+.tg-prog i{transition:width .5s var(--ease)}
+
 @media (prefers-reduced-motion:reduce){
  html{scroll-behavior:auto}
  *,*::before,*::after{animation:none!important;transition:none!important}
@@ -870,7 +926,8 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 <div class="hero-visual">
 <figure class="hero-photo">
 <img src="img/hero.webp" alt="Técnico trocando peça da placa de um notebook aberto sobre manta antiestática" width="1536" height="1024" fetchpriority="high">
-<span class="hero-chip"><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Diagnóstico na bancada</span>
+<span class="scan" aria-hidden="true"></span>
+<span class="hero-chip"><i aria-hidden="true"></i>Diagnóstico na bancada</span>
 </figure>
 <div class="dx" role="region" aria-label="Começar pré-diagnóstico">
 <div class="dx-head">
@@ -911,6 +968,26 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 <ul class="brand-row rv">
 <li>Epson</li><li>HP</li><li>Canon</li><li>Brother</li><li>Dell</li><li>Lenovo</li>
 </ul>
+</div>
+</section>
+
+<section class="picker" aria-labelledby="pick-t">
+<div class="wrap">
+<div class="pick-head rv"><h2 id="pick-t">Qual é o seu equipamento?</h2><p>Toque no problema para começar o pré-diagnóstico ou veja os serviços de cada área.</p></div>
+<div class="pick-grid">
+<article class="pick rv">
+<div class="pick-top"><span class="pick-ic"><svg class="ic" aria-hidden="true"><use href="#i-laptop"/></svg></span><div><h3>Computador ou notebook</h3><span>7 serviços</span></div></div>
+<p class="pick-l">Problemas mais comuns</p>
+<div class="pick-chips"><button type="button" data-start="lento">Está lento ou travando</button><button type="button" data-start="naoliga">Não liga ou fica sem imagem</button><button type="button" data-start="calor">Esquenta ou desliga sozinho</button></div>
+<button type="button" class="pick-go" data-pick="pc">Ver serviços para computadores<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</article>
+<article class="pick rv">
+<div class="pick-top"><span class="pick-ic"><svg class="ic" aria-hidden="true"><use href="#i-printer"/></svg></span><div><h3>Impressora</h3><span>6 serviços · jato de tinta e laser</span></div></div>
+<p class="pick-l">Problemas mais comuns</p>
+<div class="pick-chips"><button type="button" data-start="falha">Impressão falhando ou manchada</button><button type="button" data-start="papel">Papel enroscando</button><button type="button" data-start="erro">Luz piscando ou erro</button></div>
+<button type="button" class="pick-go" data-pick="imp">Ver serviços para impressoras<svg class="ic arr" aria-hidden="true"><use href="#i-arrow"/></svg></button>
+</article>
+</div>
 </div>
 </section>
 
@@ -1163,6 +1240,10 @@ footer::before{content:"";position:absolute;inset:0;z-index:-1;background:radial
 </footer>
 
 <a class="wa-float away" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" target="_blank" rel="noopener" aria-label="Falar com um técnico no WhatsApp"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg><span>Fale com um técnico</span></a>
+<nav class="m-bar away" aria-label="Ações rápidas">
+<a class="btn btn-ghost" href="#diagnostico" data-start-link=""><svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>Pré-diagnóstico</a>
+<a class="btn btn-wa" href="https://wa.me/5591920139116?text=Ol%C3%A1%2C%20Sanaythle%21%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20or%C3%A7amento.%0A%0A%2AEquipamento%20(marca%20e%20modelo)%3A%2A%20%0A%2AO%20que%20est%C3%A1%20acontecendo%3A%2A%20" target="_blank" rel="noopener"><svg class="ic-wa" aria-hidden="true"><use href="#i-wa"/></svg>Falar no WhatsApp</a>
+</nav>
 <button class="to-top away" type="button" aria-label="Voltar ao topo"><svg class="ic" aria-hidden="true"><use href="#i-arrow"/></svg></button>
 
 <div class="toast" role="status" aria-live="polite"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg><span></span></div>
@@ -1283,6 +1364,7 @@ function visible(st){
 function go(d){
  if(d>0&&RET>0){RET--;if(!RET){i=idx('fim');render();return;}}
  if(d<0)RET=0;
+ body.setAttribute('data-dir',d<0?'b':'f');
  do{i+=d;}while(steps[i]&&!visible(steps[i]));
  if(i<0)i=0;
  render();
@@ -1698,6 +1780,11 @@ fbtn.forEach(function(b){b.addEventListener('click',function(){
  groups.forEach(function(g){g.hidden=!(f==='all'||g.getAttribute('data-cat')===f);
   if(!g.hidden)g.querySelectorAll('.rv').forEach(function(r){r.classList.add('in');});});
 });});
+/* seletor de equipamento: filtra os serviços e leva até eles */
+document.querySelectorAll('[data-pick]').forEach(function(b){b.addEventListener('click',function(){
+ var f=document.querySelector('[data-filter="'+b.getAttribute('data-pick')+'"]');if(f)f.click();
+ document.getElementById('servicos').scrollIntoView({behavior:'smooth'});
+});});
 
 /* copiar contato */
 var toast=document.querySelector('.toast'),tt;
@@ -1730,7 +1817,8 @@ if('IntersectionObserver' in window){
  var fl=document.querySelector('.wa-float'),dg=document.getElementById('diagnostico'),hero=document.getElementById('inicio'),ct=document.getElementById('contato');
  var inDiag=false,inHero=true,inContact=false,mob=window.matchMedia('(max-width:760px)');
  /* celular: aparece depois do topo e some com o Contato na tela; computador: também some durante o pré-diagnóstico */
- var upd=function(){if(fl)fl.classList.toggle('away',inHero||inContact||(!mob.matches&&inDiag));};
+ var mbar=document.querySelector('.m-bar');
+ var upd=function(){if(fl)fl.classList.toggle('away',inHero||inContact||(!mob.matches&&inDiag));if(mbar)mbar.classList.toggle('away',inHero||inContact||inDiag);};
  if(ct)new IntersectionObserver(function(e){inContact=e[0].isIntersecting;upd();}).observe(ct);
  if(mob.addEventListener)mob.addEventListener('change',upd);else if(mob.addListener)mob.addListener(upd);
  if(dg)new IntersectionObserver(function(e){inDiag=e[0].isIntersecting&&e[0].intersectionRatio>=.1;upd();},{threshold:[0,.1]}).observe(dg);
