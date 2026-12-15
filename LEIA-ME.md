@@ -39,6 +39,19 @@ O endereço oficial do site é https://sanaythle.vercel.app/ (já usado em `site
 
 No painel do Netlify, abra o site **sanaythle-informatica**, vá em **Deploys** e arraste a pasta `site` para a área de upload. Lá, os pedidos do pré-diagnóstico continuam chegando pelo Netlify Forms.
 
+## Sistema visual (redesign de dezembro de 2026)
+
+Todo o visual sai das variáveis no começo do `<style>` em `site/index.html` (bloco `:root`):
+
+- **Cores:** marinho `--c-navy` (#0A1F5C), azul tecnológico `--c-blue` (#1E6BFF), azul profundo `--c-deep` (#050D24), cinza claro `--c-bg` (#F4F7FC), cinza de texto `--c-muted` e verde do WhatsApp `--c-wa` (#25D366). O texto dos botões verdes é verde-escuro (`--c-wa-ink`) para ter bom contraste.
+- **Tipografia:** fonte Archivo, com tamanhos `--fs-*` que se ajustam à tela.
+- **Espaços, bordas e sombras:** `--sp-*`, `--r-*` e `--sh-*`.
+- **Componentes:** botões (`.btn-wa`, `.btn-primary`, `.btn-ghost`, `.btn-line`), cartões de serviço (`.tile`, `.tile.wide`, `.feature`), selo de status (`.pill`) e o assistente do pré-diagnóstico (`.tg-*`).
+
+**Dados comerciais:** número, e-mail, endereço e horário ficam em `window.SANAYTHLE`, no primeiro `<script>` do fim da página. Os links `wa.me` do HTML continuam escritos por extenso para funcionar mesmo sem JavaScript. Ao trocar o número, busque `5591920139116` no arquivo.
+
+**Novas áreas no futuro** (locação, tintas e toners, redes etc.): cada área de serviço é um bloco `.group` com `data-cat` próprio. Basta copiar um bloco, trocar o `data-cat` e adicionar o botão no filtro (`.filters`). Há um comentário explicando isso no HTML, logo antes dos serviços.
+
 ## O que mudou
 
 - Botões de WhatsApp em verde, com o ícone do WhatsApp, em todos os pontos de contato.
