@@ -33,7 +33,7 @@ No Netlify, os pedidos chegavam por e-mail pelo Netlify Forms, que não existe n
 
 Sem essa chave o site funciona normalmente e o cliente é levado ao WhatsApp com a mensagem pronta, mas o e-mail de aviso não é enviado. Opcional: `FORM_TO` muda o e-mail que recebe os pedidos e `FORM_FROM` muda o remetente (no plano grátis do Resend, sem domínio próprio, o e-mail só pode ir para o dono da conta).
 
-Depois de publicar, troque o endereço `sanaythle-informatica.netlify.app` pelo novo endereço da Vercel em `site/index.html` (linhas `canonical` e `og:`), `site/robots.txt` e `site/sitemap.xml`.
+O endereço oficial do site é https://sanaythle.vercel.app/ (já usado em `site/index.html` (linhas `canonical` e `og:`), `site/robots.txt` e `site/sitemap.xml`). Se mudar o endereço, troque nesses arquivos também.
 
 ## Publicar no Netlify (continua funcionando)
 

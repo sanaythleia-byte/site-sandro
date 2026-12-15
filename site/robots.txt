@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /ficha.html
 
-Sitemap: https://sanaythle-informatica.netlify.app/sitemap.xml
+Sitemap: https://sanaythle.vercel.app/sitemap.xml
